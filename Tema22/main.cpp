@@ -203,8 +203,15 @@ class AFUtils{
         cout << "Finite automaton loaded successfully!\n";
     }
 
-    static void printMenu(){
 
+    static void printMenu(){
+        cout << "1. Load finite automatons from keyboard\n";
+        cout << "2. Load finite automatons from file\n";
+        cout << "3. Print loaded automatons\n";
+        cout << "4. Check if a string is accepted by the automatons\n";
+        cout << "5. Find the longest accepted prefix of a string\n";
+        cout << "0. Exit program\n";
+        cout << ">>";
     }
 }
 
