@@ -35,6 +35,21 @@ string detectId(string str, int positon)
 
 vector<string> atoms;
 
+bool detectError(string atom){
+    if(atom[0]>='0' && atom[0]<='9')
+        for(auto x:atom)
+            if(x<'0' || x>'9')
+                return 1;
+    return 0;
+}
+int counterEndLines(string str, int pos)
+{
+    int cnt=0;
+    for(int i=0; i<=pos; i++)
+        if(str[i]=='\n')
+            cnt++;
+    return cnt;
+}
 void lexicalAnalyzer(string str)
 {
     int ind=0;
@@ -54,6 +69,12 @@ void lexicalAnalyzer(string str)
         else if(code<0)
         {
             string id=detectId(str, ind);
+
+            if(detectError(id)){
+                cout << "Eroare lexicala:" << id << ". Linia la care se gaseste: " << counterEndLines(str, ind)+1 << "\n";
+                throw std::runtime_error("Lexical error");
+            }
+
             atoms.push_back(id);
             ind+=id.length();
         }
@@ -95,7 +116,13 @@ int main()
     stringstream buffer;
     buffer << fin.rdbuf();
     string code = buffer.str();
-    lexicalAnalyzer(code);
+
+    try{
+        lexicalAnalyzer(code);
+    }
+    catch (const std::runtime_error& e){
+        return -1;
+    }
 
     atoms=trimAtoms();
     atoms=filterAtoms();

@@ -1,0 +1,5 @@
+States: Q0,Qsign,Q0b,Q0x,Qbin,Qhex,Qdec
+Alphabet: +,-,0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f,x
+Transitions: Q0,0,Q0b Q0,1,2,3,4,5,6,7,8,9,Qdec Q0,+,-,Qsign Q0b,x,Q0x Q0b,b,Qbin Qbin,0,1,Qbin Qsign,0,Q0b Qsign,1,2,3,4,5,6,7,8,9,Qdec Q0x,0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f,Qhex Qhex,0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f,Qhex Qdec,0,1,2,3,4,5,6,7,8,9,Qdec
+Start state: Q0
+Accept states: Q0b,Qbin,Qhex,Qdec
