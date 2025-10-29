@@ -4,6 +4,10 @@
         "xstring": "cpp",
         "iostream": "cpp",
         "istream": "cpp",
-        "utility": "cpp"
+        "utility": "cpp",
+        "stdexcept": "cpp",
+        "atomic": "cpp",
+        "memory": "cpp",
+        "system_error": "cpp"
     }
 }

@@ -1,0 +1,5 @@
+States: Q0,Qsign,Qint,Qdot,Qfrac
+Alphabet: +,-,.,0,1,2,3,4,5,6,7,8,9
+Transitions: Q0,+,-,Qsign Q0,0,1,2,3,4,5,6,7,8,9,Qint Qsign,0,1,2,3,4,5,6,7,8,9,Qint Qsign,.,Qdot Qint,0,1,2,3,4,5,6,7,8,9,Qint Qint,.,Qdot Qdot,0,1,2,3,4,5,6,7,8,9,Qfrac Qfrac,0,1,2,3,4,5,6,7,8,9,Qfrac
+Start state: Q0
+Accept states: Qint,Qfrac
